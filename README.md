@@ -1,25 +1,12 @@
 # Dispolays - Week 4 Hardware Build
 
-Dispolays is a compact, battery-powered e-paper device built around an ESP32-C3 SuperMini. During Week 4, I designed the custom carrier PCB in KiCad and started a parametric enclosure in SolidWorks.
+Dispolays is a compact, battery-powered e-paper device built around an ESP32-C3 SuperMini. During Week 4, I designed the custom carrier PCB in KiCad and made an enclosure in SolidWorks.
 
 This is still a **digital prototype**. I did not have the physical components during Week 4, so the PCB footprints, enclosure clearances, charging circuit, and final assembly still need to be checked with the real parts before manufacturing or connecting a LiPo battery.
 
 ![Current enclosure and PCB assembly](images/Enclosure_3D.png)
 
-## What I completed this week
 
-- Designed the complete schematic in KiCad
-- Created a custom ESP32-C3 SuperMini symbol and provisional footprint
-- Added an MCP73831 LiPo charging circuit
-- Added an SS14 battery power path
-- Added battery-voltage sensing
-- Routed a two-layer PCB with power and signal net classes
-- Added GND pours on both copper layers
-- Added test points and an antenna keepout
-- Exported Gerbers, drill files, and a PCB STEP model
-- Imported the PCB into SolidWorks
-- Started a parametric PETG enclosure
-- Added the display opening, PCB bosses, separator, J2 clearance, side-button slots, and USB-C access
 
 ## System overview
 
@@ -214,7 +201,7 @@ images/
 └── PCB-3d-back.png
 ```
 
-The repository also includes the generated fabrication files. Native SolidWorks files should be collected with **Pack and Go** so the assembly does not lose referenced components when opened on another computer.
+
 
 ## Verification completed
 
@@ -234,48 +221,11 @@ The repository also includes the generated fabrication files. Native SolidWorks 
 
 ## Verification still required
 
-### Before PCB ordering
 
-- [ ] Purchase and measure the real ESP32-C3 SuperMini
-- [ ] Print the SuperMini footprint at 1:1 scale and test all 16 pins
-- [ ] Confirm the selected 1x8 female sockets fit and measure their height
-- [ ] Select switches that exactly match the frozen PCB footprints
-- [ ] Confirm that the physical display harness fits J2
-- [ ] Verify the J1 battery-connector polarity
-- [ ] Select the exact protected single-cell LiPo
-- [ ] Select a 100 uF capacitor matching the current footprint
-- [ ] Complete the back shell and battery pocket
-- [ ] Run final enclosure-to-PCB interference checks
-- [ ] Export the final enclosure STEP and STL files
-- [ ] Inspect Gerbers and drill files in a Gerber viewer
 
-### Before connecting a LiPo
 
-- [ ] Check for shorts between 5V, 3V3, BAT+, and GND
-- [ ] Assemble and test without the SuperMini or battery first
-- [ ] Apply current-limited 5 V at TP4
-- [ ] Confirm that U2 does not overheat
-- [ ] Verify that BAT+ is approximately 4.2 V with no battery connected
-- [ ] Confirm battery-plug polarity with a multimeter
-- [ ] Measure the initial charge current, targeting approximately 196 mA
-- [ ] Verify the SS14 power-path voltage drop
 
-### Firmware and breadboard tests
 
-- [ ] T-00: SuperMini identity, sleep current, and wireless test
-- [ ] T-01: E-paper full-refresh test
-- [ ] T-02: Partial-refresh and ghosting test
-- [ ] T-03: Button wake test
-- [ ] T-04: Battery ADC test
-
-## Known limitations
-
-1. No physical components were available during Week 4.
-2. The SuperMini footprint is provisional and must be verified before fabrication.
-3. The enclosure uses conservative Version 1 dimensions and is not yet ready for final printing.
-4. The battery, switches, socket strips, display harness, and C4 package have not been physically verified.
-5. The PCB uses three mounting holes instead of four.
-6. The PCB STEP model does not yet represent the complete removable SuperMini socket stack.
 
 
 
